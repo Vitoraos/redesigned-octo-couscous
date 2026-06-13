@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=Inter:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+:root {
+  --dr-navy: #0A2463;
+  --dr-navy-deep: #051638;
+  --dr-gold: #D4AF37;
+  --dr-gold-muted: #B8962E;
+  --dr-cream: #FAF9F6;
+  --dr-cream-alt: #F5F0E8;
+  --dr-ink: #0D1B2A;
+  --dr-ink-light: #4A5568;
+  --dr-border: #E2DDD4;
+  --color-surface: var(--dr-cream);
+  --color-surface-raised: var(--dr-cream-alt);
+  --color-text-primary: var(--dr-ink);
+  --color-text-secondary: var(--dr-ink-light);
+  --color-text-inverse: var(--dr-cream);
+  --color-brand: var(--dr-navy);
+  --color-brand-deep: var(--dr-navy-deep);
+  --color-accent: var(--dr-gold);
+  --color-accent-muted: var(--dr-gold-muted);
+  --color-border: var(--dr-border);
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-ui: 'Inter', system-ui, sans-serif;
+  --text-display-xl: clamp(3rem, 6vw, 5.5rem);
+  --text-display-lg: clamp(2.25rem, 4vw, 3.5rem);
+  --text-display-md: clamp(1.75rem, 3vw, 2.5rem);
+  --leading-display: 1.1;
+  --leading-body: 1.65;
+  --leading-ui: 1.4;
+  --tracking-display: -0.02em;
+  --tracking-label: 0.08em;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 200ms;
+  --duration-normal: 300ms;
+}
+
+@theme inline {
+  --color-dr-navy: var(--dr-navy);
+  --color-dr-navy-deep: var(--dr-navy-deep);
+  --color-dr-gold: var(--dr-gold);
+  --color-dr-gold-muted: var(--dr-gold-muted);
+  --color-dr-cream: var(--dr-cream);
+  --color-dr-cream-alt: var(--dr-cream-alt);
+  --color-dr-ink: var(--dr-ink);
+  --color-dr-ink-light: var(--dr-ink-light);
+  --color-dr-border: var(--dr-border);
+  --color-surface: var(--color-surface);
+  --color-surface-raised: var(--color-surface-raised);
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-inverse: var(--color-text-inverse);
+  --color-brand: var(--color-brand);
+  --color-brand-deep: var(--color-brand-deep);
+  --color-accent: var(--color-accent);
+  --color-accent-muted: var(--color-accent-muted);
+  --color-border: var(--color-border);
+  --font-display: var(--font-display);
+  --font-ui: var(--font-ui);
+  --radius-dr-sm: 2px;
+  --radius-dr-md: 4px;
+  --radius-dr-lg: 8px;
+  --radius-dr-pill: 999px;
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-ui);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display { font-family: var(--font-display); }
+.font-ui { font-family: var(--font-ui); }
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, var(--dr-cream-alt) 25%, var(--dr-border) 50%, var(--dr-cream-alt) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes badge-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(212,175,55,0.4); }
+  100% { box-shadow: 0 0 0 12px rgba(212,175,55,0); }
+}
+.badge-pulse { animation: badge-pulse 1.5s ease-out infinite; }
+
+@keyframes dot-pulse {
+  0%, 80%, 100% { opacity: 0.2; }
+  40% { opacity: 1; }
+}
+.dot-pulse { animation: dot-pulse 1.2s ease-in-out infinite; }
+
+.room-image-overlay {
+  background: linear-gradient(to top, rgba(5,22,56,0.65), transparent 60%);
+}
+.booking-summary-shadow { box-shadow: 0 4px 24px rgba(10,36,99,0.06); }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+@keyframes toast-slide-in {
+  from { transform: translateX(calc(100% + 24px)); }
+  to { transform: translateX(0); }
+}
+.toast-slide-in { animation: toast-slide-in 300ms var(--ease-out-expo); }
+
+@keyframes row-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.row-enter { animation: row-in 150ms ease-out; }
+
+.side-panel {
+  transform: translateX(100%);
+  transition: transform 300ms var(--ease-out-expo);
+}
+.side-panel.open { transform: translateX(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white !important; }
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--dr-cream); }
+::-webkit-scrollbar-thumb { background: var(--dr-border); border-radius: 3px; }
